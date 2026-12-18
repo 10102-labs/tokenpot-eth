@@ -62,9 +62,12 @@ Push to `main`, or use **Run workflow** on the Actions tab. The workflow:
 1. Pins `./public/` to all three providers
 2. Calls `setContenthash` on `tokenpot.eth`
 
+Both steps run through `.github/scripts/omnipin-deploy.sh`, which fails the job unless the contenthash transaction is confirmed. Every 10102 site signs with the same deploy wallet, so two sites deploying at the same moment can sign the same nonce and one transaction is dropped. The script sends again only when the dropped transaction can no longer be mined, and never while it may still be pending.
+
 ## Verify
 
-- `https://tokenpot.eth.limo`
+- The run log ends with `Transaction succeeded`
+- `https://tokenpot.eth.limo` (the `x-ipfs-roots` response header equals the `Root CID` in the run log)
 - Direct IPFS via the CID in the workflow logs
 - 5–15 min for ENS gateway cache to refresh
 
